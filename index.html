@@ -1,0 +1,396 @@
+Absolutely! Here’s a **beautiful, modern, all-in-one HTML file** inspired by Nike, featuring background images, navigation, video, sections, forms, buttons, and more—all **using only HTML, CSS, and JavaScript in one file** as you asked. 🎉
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nike | Discover Your Greatness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --main: #111111;
+      --nike-red: #e53e30;
+      --bg: #f7f9fa;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', Arial, sans-serif; }
+    body {
+      background: url('https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      color: var(--main);
+    }
+    nav {
+      background: rgba(255,255,255,0.97);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--nike-red);
+      text-shadow: 0 2px 4px rgba(229,62,48,0.06);
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    nav ul li a {
+      color: var(--main);
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { color: var(--nike-red); }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      background: rgba(255,255,255,0.88);
+      text-align: center;
+      padding: 3rem 1rem 2rem 1rem;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      letter-spacing: 2px;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      margin: 0 auto 2.2rem auto;
+      color: #333;
+    }
+    .hero .cta-btn {
+      background: var(--nike-red);
+      color: white;
+      padding: 0.9rem 2.8rem;
+      border: none;
+      border-radius: 26px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 4px 12px rgba(229,62,48,0.07);
+    }
+    .hero .cta-btn:hover { background: #c62917; }
+    .section {
+      padding: 4rem 1rem;
+      background: rgba(255,255,255,.95);
+      max-width: 1200px;
+      margin: 3rem auto;
+      border-radius: 20px;
+      box-shadow: 0 4px 32px rgba(34,34,34,0.04);
+    }
+    .section-header {
+      font-size: 2.1rem;
+      color: var(--nike-red);
+      font-weight: bold;
+      margin-bottom: 1.2rem;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    .products {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2.4rem 0;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(34,34,34,0.08);
+      width: 260px;
+      text-align: center;
+      padding: 1.2rem 1rem 2rem 1rem;
+      transition: transform 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.03);
+    }
+    .product-card img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    .product-card .title {
+      font-weight: 700;
+      font-size: 1.12rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: 1px;
+    }
+    .product-card .desc {
+      color: #555;
+      font-size: 0.97rem;
+      margin-bottom: 0.9rem;
+      min-height: 46px;
+    }
+    .product-card .price {
+      font-weight: 700;
+      color: var(--nike-red);
+      margin-bottom: 0.7rem;
+      font-size: 1.13rem;
+    }
+    .product-card button {
+      padding: 0.55rem 1.7rem;
+      border: none;
+      border-radius: 20px;
+      background: var(--nike-red);
+      color: #fff;
+      letter-spacing: 1px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .product-card button:hover { background: #a32114; }
+    .video-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 0 1rem 0;
+      background: rgba(255,255,255,.9);
+      border-radius: 20px;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 24px rgba(34,34,34,0.10)
+    }
+    .video-section video {
+      width: 95%;
+      max-width: 680px;
+      border-radius: 22px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.11);
+      margin-bottom: 1rem;
+    }
+    .signup-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      background: #fafbfc;
+      padding: 2.7rem 1rem;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(229,62,48,0.08);
+      margin-top: 2rem;
+    }
+    .signup-section h3 {
+      margin-bottom: 1rem;
+      color: #222;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .signup-section input[type="text"], 
+    .signup-section input[type="email"] {
+      padding: 0.9rem 0.8rem;
+      width: 320px;
+      max-width: 90vw;
+      border: 1.2px solid #ddd;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      background: #fff;
+      transition: border 0.15s;
+    }
+    .signup-section input:focus {
+      border-color: var(--nike-red);
+      outline: none;
+    }
+    .signup-section button {
+      padding: 0.7rem 2.2rem;
+      background: var(--nike-red);
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.2rem;
+    }
+    .signup-section button:hover {
+      background: #c62917;
+    }
+    .signup-section .success-msg {
+      color: green;
+      font-size: 1.04rem;
+      font-weight: 500;
+      margin-top: 0.7rem;
+      display: none;
+    }
+    footer {
+      background: rgba(34,34,34,0.98);
+      color: #fff;
+      padding: 2.1rem 0 1.4rem 0;
+      text-align: center;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      border-radius: 16px 16px 0 0;
+      margin-top: 4rem;
+    }
+    .footer-links {
+      margin-bottom: 1.1rem;
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      font-size: 1.04rem;
+    }
+    .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      opacity: 0.92;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--nike-red); opacity: 1; }
+
+    @media (max-width: 900px) {
+      .products { flex-direction: column; align-items: center;}
+    }
+    @media (max-width: 650px) {
+      .section { padding: 2rem 0.5rem;}
+      nav { flex-direction: column; gap: 1rem; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">NIKE</div>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#explore">Explore</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#signup">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>Discover Your <span style="color:var(--nike-red)">Greatness</span></h1>
+    <p>Unleash your potential with Nike—where innovation meets inspiration. Explore our collection of iconic sneakers and sportswear that empower every athlete. Just Do It.</p>
+    <button class="cta-btn" onclick="window.location='#shop'">Shop Now</button>
+  </section>
+
+  <section id="shop" class="section">
+    <div class="section-header">🔥 Popular Products</div>
+    <div class="products">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1517260911205-8af2914dd333?auto=format&fit=crop&w=400&q=80" alt="Nike Air Max" />
+        <div class="title">Nike Air Max 270</div>
+        <div class="desc">Sleek style & unmatched comfort for everyday wear.</div>
+        <div class="price">$159.99</div>
+        <button>Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef96?auto=format&fit=crop&w=400&q=80" alt="Nike Revolution" />
+        <div class="title">Nike Revolution 5</div>
+        <div class="desc">Lightweight running shoes designed for speed & agility.</div>
+        <div class="price">$89.99</div>
+        <button>Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=400&q=80" alt="Nike Hoodie" />
+        <div class="title">Nike Sportswear Hoodie</div>
+        <div class="desc">Soft, cozy fleece to keep you warm pre- and post-workout.</div>
+        <div class="price">$64.99</div>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="explore" class="section">
+    <div class="section-header">🚀 Explore the Nike Experience</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1.25rem;">
+      <div style="max-width:850px;text-align:center;font-size:1.1rem;color:#222;">
+        Performance gear. Limitless style. Connect with our global community, access exclusive drops, and power up your passion. Join the movement with Nike.
+      </div>
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80" 
+        alt="Running background" 
+        style="width:97%;max-width:540px;border-radius:22px;box-shadow:0 4px 28px rgba(34,34,34,.07);margin-top:1.3rem;"/>
+    </div>
+  </section>
+
+  <section id="video" class="video-section">
+    <div class="section-header" style="margin-bottom:1.2rem;">🎬 Nike Inspiration</div>
+    <video controls poster="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=700&q=60">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div style="margin-top:0.8rem;font-size:1.10rem;color:#222;">
+      Fuel your ambition. Watch our latest campaign <b>“Strive for More”</b> and unleash your inner champion!
+    </div>
+  </section>
+
+  <section id="signup" class="signup-section">
+    <h3>Join the Nike Community</h3>
+    <form id="signupForm" autocomplete="off" novalidate>
+      <input type="text" id="name" name="name" placeholder="Your Name" required />
+      <input type="email" id="email" name="email" placeholder="Your Email" required />
+      <button type="submit">Sign Up</button>
+      <div class="success-msg" id="successMsg">🎉 Thank you for joining the Nike community!</div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#explore">Explore</a>
+      <a href="#signup">Join</a>
+      <a href="#">Support</a>
+    </div>
+    &copy; 2024 Nike &middot; Just Do It.
+  </footer>
+
+  <script>
+    // Simple sign-up form feedback
+    document.getElementById('signupForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // Form validation
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var re = /^[^@]+@[^@]+\.[^@]+$/;
+      if(name.length < 2){
+        alert('Please enter your name.');
+        return;
+      }
+      if(!re.test(email)){
+        alert('Please enter a valid email address.');
+        return;
+      }
+      document.getElementById('successMsg').style.display = 'block';
+      setTimeout(function(){
+        document.getElementById('successMsg').style.display = 'none';
+        document.getElementById('signupForm').reset();
+      }, 3200);
+    });
+
+    // Smooth scrolling for nav links, for smooth UX!
+    document.querySelectorAll('nav ul li a').forEach(function(link){
+      link.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          window.scrollTo({
+            top: target.offsetTop-58,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
